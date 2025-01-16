@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Price Prediction</title>
+</head>
+<body>
+    <h1>Stock Price Prediction</h1>
+    <form method="POST">
+        <label for="company">Select Company:</label>
+        <select name="company" id="company">
+            {% for company in companies %}
+                <option value="{{ company }}">{{ company }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if company %}
+        <h2>Predictions for {{ company }}</h2>
+        {% if plot_url %}
+            <img src="data:image/png;base64,{{ plot_url }}" alt="Predicted Price Plot">
+        {% endif %}
+        <h3>Prediction Table</h3>
+        <table>
+            <tr>
+                <th>Date</th>
+                <th>Predicted Close</th>
+            </tr>
+            {% for date, price in prediction_table %}
+                <tr>
+                    <td>{{ date }}</td>
+                    <td>{{ price }}</td>
+                </tr>
+            {% endfor %}
+        </table>
+    {% endif %}
+</body>
+</html>
